@@ -1,0 +1,35 @@
+@{
+    var role = Context.Session.GetString("Role");
+    string Active(string controller, string action)
+    {
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        return currentController == controller && currentAction == action ? "active" : "";
+    }
+}
+
+<a class="sidebar-link @Active("Student", "Dashboard") @Active("Teacher", "Dashboard") @Active("Admin", "Dashboard")"
+   asp-controller="@role" asp-action="Dashboard">Dashboard</a>
+
+@if (role == "Student")
+{
+    <a class="sidebar-link @Active("Student", "Fields")" asp-controller="Student" asp-action="Fields">Internship Fields</a>
+    <a class="sidebar-link @Active("Student", "Applications")" asp-controller="Student" asp-action="Applications">My Applications</a>
+    <a class="sidebar-link @Active("Student", "Tasks")" asp-controller="Student" asp-action="Tasks">My Tasks</a>
+    <a class="sidebar-link @Active("Student", "Courses")" asp-controller="Student" asp-action="Courses">Courses</a>
+    <a class="sidebar-link @Active("Student", "Results")" asp-controller="Student" asp-action="Results">Results</a>
+}
+else if (role == "Teacher")
+{
+    <a class="sidebar-link @Active("Teacher", "Courses")" asp-controller="Teacher" asp-action="Courses">My Courses</a>
+}
+else if (role == "Admin")
+{
+    <a class="sidebar-link @Active("Admin", "Students")" asp-controller="Admin" asp-action="Students">Students</a>
+    <a class="sidebar-link @Active("Admin", "Teachers")" asp-controller="Admin" asp-action="Teachers">Teachers</a>
+    <a class="sidebar-link @Active("Admin", "Fields")" asp-controller="Admin" asp-action="Fields">Internship Fields</a>
+    <a class="sidebar-link @Active("Admin", "Applications")" asp-controller="Admin" asp-action="Applications">Applications</a>
+    <a class="sidebar-link @Active("Admin", "Courses")" asp-controller="Admin" asp-action="Courses">Courses</a>
+    <a class="sidebar-link @Active("Admin", "Enrollments")" asp-controller="Admin" asp-action="Enrollments">Enrollments</a>
+    <a class="sidebar-link @Active("Admin", "Certificates")" asp-controller="Admin" asp-action="Certificates">Certificates</a>
+}

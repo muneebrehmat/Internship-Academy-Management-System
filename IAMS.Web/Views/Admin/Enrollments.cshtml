@@ -1,0 +1,24 @@
+@model List<IAMS.Web.Models.EnrollmentRow>
+@{
+    ViewData["Title"] = "Enrollments";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Course Enrollments</h1>
+<div class="panel p-3">
+    <table class="table mb-0">
+        <thead><tr><th>Student</th><th>Reg. No.</th><th>Course</th><th>Status</th><th>Enrolled</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.StudentName</td>
+                <td>@item.RegistrationNumber</td>
+                <td>@item.CourseTitle</td>
+                <td><span class="badge @StatusBadges.Css(item.Status)">@item.Status</span></td>
+                <td>@item.EnrolledAt.ToString("dd MMM yyyy")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

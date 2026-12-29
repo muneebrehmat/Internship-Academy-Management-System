@@ -1,0 +1,39 @@
+@model List<IAMS.Web.Models.FieldRow>
+@{
+    ViewData["Title"] = "Internship Fields";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Internship Fields</h1>
+<div class="panel p-4 mb-4">
+    <h2 class="h5">Add field</h2>
+    <form asp-action="SaveField" method="post">
+        <input name="Name" class="form-control mb-2" placeholder="Name" required />
+        <textarea name="Description" class="form-control mb-2" placeholder="Description" required></textarea>
+        <button class="btn btn-primary" type="submit">Save field</button>
+    </form>
+</div>
+@foreach (var field in Model)
+{
+    <div class="panel p-4 mb-3">
+        <div class="d-flex justify-content-between">
+            <h2 class="h5">@field.Name</h2>
+            <span class="badge @StatusBadges.Css(field.IsActive ? "Active" : "Dropped")">@(field.IsActive ? "Active" : "Closed")</span>
+        </div>
+        <p>@field.Description</p>
+        <form asp-action="ToggleField" method="post" class="d-inline">
+            <input type="hidden" name="id" value="@field.Id" />
+            <input type="hidden" name="isActive" value="@(field.IsActive ? "false" : "true")" />
+            <button class="btn btn-sm btn-outline-secondary" type="submit">@(field.IsActive ? "Close" : "Open")</button>
+        </form>
+        <details class="mt-3">
+            <summary>Edit</summary>
+            <form asp-action="SaveField" method="post" class="mt-2">
+                <input type="hidden" name="Id" value="@field.Id" />
+                <input name="Name" value="@field.Name" class="form-control mb-2" required />
+                <textarea name="Description" class="form-control mb-2" required>@field.Description</textarea>
+                <button class="btn btn-primary btn-sm" type="submit">Update</button>
+            </form>
+        </details>
+    </div>
+}

@@ -1,0 +1,45 @@
+@model List<IAMS.Web.Models.ApplicationRow>
+@{
+    ViewData["Title"] = "Applications";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Internship Applications</h1>
+@foreach (var item in Model)
+{
+    <div class="panel p-4 mb-3">
+        <div class="d-flex justify-content-between">
+            <div>
+                <h2 class="h5 mb-1">@item.StudentName — @item.FieldName</h2>
+                <div class="text-muted">@item.RegistrationNumber · @item.Email · @item.AppliedAt.ToString("dd MMM yyyy")</div>
+            </div>
+            <span class="badge @StatusBadges.Css(item.Status)">@item.Status</span>
+        </div>
+        <p class="mt-2 mb-2">Accepted tasks: @item.AcceptedTaskCount / @item.TaskCount</p>
+        @if (item.Status == "Pending")
+        {
+            <form asp-action="Approve" method="post" class="d-flex gap-2 mb-2">
+                <input type="hidden" name="id" value="@item.Id" />
+                <input name="remarks" class="form-control" placeholder="Optional remarks" />
+                <button class="btn btn-success" type="submit">Approve</button>
+            </form>
+            <form asp-action="Reject" method="post" class="d-flex gap-2">
+                <input type="hidden" name="id" value="@item.Id" />
+                <input name="remarks" class="form-control" placeholder="Reason for rejection" required />
+                <button class="btn btn-outline-danger" type="submit">Reject</button>
+            </form>
+        }
+        @if (item.Status == "Approved" || item.Status == "Completed")
+        {
+            <a class="btn btn-primary btn-sm mt-2" asp-action="Tasks" asp-route-id="@item.Id">Tasks</a>
+        }
+        @if (!string.IsNullOrEmpty(item.InternshipCode))
+        {
+            <div class="mt-2">Internship ID: @item.InternshipCode</div>
+        }
+    </div>
+}
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No applications yet.</div>
+}

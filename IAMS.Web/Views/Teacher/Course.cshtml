@@ -1,0 +1,88 @@
+@model IAMS.Web.Models.TeacherCoursePage
+@{
+    ViewData["Title"] = Model.Course?.Title ?? "Course";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3">@Model.Course?.Title</h1>
+<p>@Model.Course?.Description</p>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="panel p-4">
+            <h2 class="h5">Add lecture</h2>
+            <form asp-action="AddLecture" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="courseId" value="@Model.Course?.Id" />
+                <input name="title" class="form-control mb-2" placeholder="Title" required />
+                <textarea name="description" class="form-control mb-2" placeholder="Description" required></textarea>
+                <input name="videoUrl" class="form-control mb-2" placeholder="Video link (optional)" />
+                <input type="file" name="file" class="form-control mb-2" />
+                <button class="btn btn-primary" type="submit">Upload lecture</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="panel p-4">
+            <h2 class="h5">Create assignment</h2>
+            <form asp-action="AddAssignment" method="post">
+                <input type="hidden" name="courseId" value="@Model.Course?.Id" />
+                <input name="title" class="form-control mb-2" placeholder="Title" required />
+                <textarea name="description" class="form-control mb-2" placeholder="Description" required></textarea>
+                <input type="datetime-local" name="deadline" class="form-control mb-2" required />
+                <button class="btn btn-primary" type="submit">Create assignment</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mt-4">Lectures</h2>
+@foreach (var lecture in Model.Lectures)
+{
+    <div class="panel p-3 mb-2">
+        <strong>@lecture.Title</strong> — @lecture.Description
+        @if (lecture.HasFile)
+        {
+            <a class="ms-2" asp-action="LectureFile" asp-route-id="@lecture.Id" asp-route-courseId="@Model.Course?.Id">File</a>
+        }
+    </div>
+}
+
+<h2 class="h5 mt-4">Assignments and submissions</h2>
+@foreach (var assignment in Model.Assignments)
+{
+    <div class="panel p-3 mb-3">
+        <strong>@assignment.Title</strong>
+        <p>@assignment.Description</p>
+        <p class="text-muted">Deadline: @assignment.Deadline.ToString("dd MMM yyyy, hh:mm tt")</p>
+        @foreach (var submission in assignment.Submissions)
+        {
+            <div class="border rounded p-2 mb-2">
+                @submission.StudentName (@submission.RegistrationNumber)<br />
+                @submission.AnswerText
+                @if (submission.HasFile)
+                {
+                    <a asp-action="AssignmentFile" asp-route-id="@submission.Id" asp-route-courseId="@Model.Course?.Id">Download</a>
+                }
+            </div>
+        }
+    </div>
+}
+
+<h2 class="h5 mt-4">Students and results</h2>
+<div class="panel p-3">
+    @foreach (var student in Model.Students.Where(item => item.Status != "Dropped"))
+    {
+        <form asp-action="SaveResult" method="post" class="row g-2 align-items-end border-bottom py-3">
+            <input type="hidden" name="courseId" value="@Model.Course?.Id" />
+            <input type="hidden" name="EnrollmentId" value="@student.Id" />
+            <div class="col-md-3"><strong>@student.StudentName</strong><br /><span class="badge @StatusBadges.Css(student.Status)">@student.Status</span></div>
+            <div class="col-md-2"><label class="form-label">Marks</label><input name="Marks" type="number" min="0" max="100" step="0.5" class="form-control" required /></div>
+            <div class="col-md-2"><label class="form-label">Grade</label><input name="Grade" class="form-control" maxlength="5" required /></div>
+            <div class="col-md-3"><label class="form-label">Remarks</label><input name="Remarks" class="form-control" /></div>
+            <div class="col-md-2">
+                <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="Publish" value="true" /><label class="form-check-label">Publish</label></div>
+                <button class="btn btn-primary btn-sm" type="submit">Save</button>
+            </div>
+        </form>
+    }
+</div>

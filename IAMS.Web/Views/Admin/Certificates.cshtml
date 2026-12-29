@@ -1,0 +1,28 @@
+@model List<IAMS.Web.Models.CertificateRow>
+@{
+    ViewData["Title"] = "Certificates";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Internship Certificates</h1>
+<div class="panel p-3">
+    <table class="table mb-0">
+        <thead><tr><th>Internship ID</th><th>Student</th><th>Field</th><th>Issued</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.InternshipCode</td>
+                <td>@item.StudentName (@item.RegistrationNumber)</td>
+                <td>@item.FieldName</td>
+                <td>@item.IssuedAt.ToString("dd MMM yyyy")</td>
+                <td><a asp-action="CertificateFile" asp-route-code="@item.InternshipCode">Download PDF</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Count == 0)
+    {
+        <p class="p-3 mb-0">No completion letters yet. A letter is created when all three tasks are accepted.</p>
+    }
+</div>

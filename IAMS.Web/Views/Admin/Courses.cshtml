@@ -1,0 +1,60 @@
+@model IAMS.Web.Models.AdminCoursesPage
+@{
+    ViewData["Title"] = "Courses";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Courses</h1>
+<div class="panel p-4 mb-4">
+    <h2 class="h5">Add course</h2>
+    <form asp-action="SaveCourse" method="post">
+        <input name="Title" class="form-control mb-2" placeholder="Title" required />
+        <textarea name="Description" class="form-control mb-2" placeholder="Description" required></textarea>
+        <button class="btn btn-primary" type="submit">Save course</button>
+    </form>
+</div>
+@foreach (var course in Model.Courses)
+{
+    <div class="panel p-4 mb-3">
+        <div class="d-flex justify-content-between">
+            <h2 class="h5">@course.Title</h2>
+            <span class="badge @StatusBadges.Css(course.IsActive ? "Active" : "Dropped")">@(course.IsActive ? "Active" : "Closed")</span>
+        </div>
+        <p>@course.Description</p>
+        <p>Teacher: @(course.TeacherName ?? "Not assigned")</p>
+        <form asp-action="AssignTeacher" method="post" class="row g-2 mb-2">
+            <input type="hidden" name="courseId" value="@course.Id" />
+            <div class="col-md-6">
+                <select name="teacherId" class="form-select" required>
+                    <option value="">Select teacher</option>
+                    @foreach (var teacher in Model.Teachers.Where(item => item.IsActive))
+                    {
+                        if (teacher.TeacherId == course.TeacherId)
+                        {
+                            <option value="@teacher.TeacherId" selected>@teacher.FullName</option>
+                        }
+                        else
+                        {
+                            <option value="@teacher.TeacherId">@teacher.FullName</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-3"><button class="btn btn-primary" type="submit">Assign</button></div>
+        </form>
+        <form asp-action="ToggleCourse" method="post" class="d-inline">
+            <input type="hidden" name="id" value="@course.Id" />
+            <input type="hidden" name="isActive" value="@(course.IsActive ? "false" : "true")" />
+            <button class="btn btn-sm btn-outline-secondary" type="submit">@(course.IsActive ? "Close" : "Open")</button>
+        </form>
+        <details class="mt-3">
+            <summary>Edit title and description</summary>
+            <form asp-action="SaveCourse" method="post" class="mt-2">
+                <input type="hidden" name="Id" value="@course.Id" />
+                <input name="Title" value="@course.Title" class="form-control mb-2" required />
+                <textarea name="Description" class="form-control mb-2" required>@course.Description</textarea>
+                <button class="btn btn-primary btn-sm" type="submit">Update</button>
+            </form>
+        </details>
+    </div>
+}

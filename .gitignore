@@ -1,0 +1,150 @@
+
+##################################################
+# I&AMS - ASP.NET Core Web API + MVC
+##################################################
+
+# ================================================
+# Application settings (IMPORTANT - DO NOT UPLOAD)
+# ================================================
+
+**/appsettings.json
+**/appsettings.*.json
+
+# Allow example configuration files
+!**/appsettings.example.json
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# ================================================
+# Visual Studio
+# ================================================
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sln.iml
+
+# ================================================
+# Build files
+# ================================================
+
+**/bin/
+**/obj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+artifacts/
+
+# ================================================
+# Logs and temporary files
+# ================================================
+
+*.log
+*.tmp
+*.bak
+*.cache
+*.stackdump
+[Ll]og/
+[Ll]ogs/
+
+# ================================================
+# SQL Server database files
+# ================================================
+
+*.mdf
+*.ldf
+*.ndf
+
+# ================================================
+# Certificates and publishing secrets
+# ================================================
+
+*.pfx
+*.publishsettings
+*.pubxml
+PublishScripts/
+
+# ================================================
+# Visual Studio and VS Code extensions
+# ================================================
+
+.idea/
+_ReSharper*/
+*.DotSettings.user
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# ================================================
+# Node.js
+# ================================================
+
+node_modules/
+
+# ================================================
+# NuGet packages
+# ================================================
+
+*.nupkg
+*.snupkg
+**/packages/
+
+# ================================================
+# Test results
+# ================================================
+
+[Tt]est[Rr]esult*/
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# ================================================
+# Operating system files
+# ================================================
+
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ================================================
+# Deployment and publish output
+# ================================================
+
+publish/
+*.publish.xml
+*.publishproj
+
+# ================================================
+# Uploaded files (private user uploads)
+# ================================================
+
+IAMS.Api/uploads/
+
+# ================================================
+# Other temporary files
+# ================================================
+
+*.swp
+*.pidb
+*.svclog
+*.binlog
+~$*
+*~

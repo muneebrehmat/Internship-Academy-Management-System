@@ -1,0 +1,61 @@
+@model IAMS.Web.Models.ApplicationTasksPage
+@{
+    ViewData["Title"] = "Assign Tasks";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3">Tasks for @Model.Application?.StudentName</h1>
+<p>@Model.Application?.FieldName · <span class="badge @StatusBadges.Css(Model.Application?.Status)">@Model.Application?.Status</span></p>
+
+@if (Model.Application?.Status == "Approved" && Model.Tasks.Count == 0)
+{
+    <div class="panel p-4 mb-4">
+        <h2 class="h5">Assign exactly three tasks</h2>
+        <form asp-action="AssignTasks" method="post">
+            <input type="hidden" name="ApplicationId" value="@Model.Form.ApplicationId" />
+            @for (var i = 0; i < 3; i++)
+            {
+                <div class="border rounded p-3 mb-3">
+                    <strong>Task @(i + 1)</strong>
+                    <input name="Tasks[@i].Title" class="form-control my-2" placeholder="Title" required />
+                    <textarea name="Tasks[@i].Description" class="form-control mb-2" placeholder="Description" required></textarea>
+                    <input type="datetime-local" name="Tasks[@i].Deadline" class="form-control" required />
+                </div>
+            }
+            <button class="btn btn-primary" type="submit">Assign tasks</button>
+        </form>
+    </div>
+}
+
+@foreach (var task in Model.Tasks)
+{
+    <div class="panel p-4 mb-3">
+        <div class="d-flex justify-content-between">
+            <h2 class="h5">@task.Title</h2>
+            <span class="badge @StatusBadges.Css(task.Status)">@task.Status</span>
+        </div>
+        <p>@task.Description</p>
+        <p class="text-muted">Deadline: @task.Deadline.ToString("dd MMM yyyy, hh:mm tt")</p>
+        @if (task.LatestSubmission != null)
+        {
+            <div class="border rounded p-3">
+                <p>@task.LatestSubmission.Notes</p>
+                <div class="text-muted">Submitted @task.LatestSubmission.SubmittedAt.ToString("dd MMM yyyy") · @task.LatestSubmission.Status</div>
+                @if (task.LatestSubmission.HasFile)
+                {
+                    <p class="mb-2">A file was attached.</p>
+                }
+                @if (task.LatestSubmission.Status == "Pending")
+                {
+                    <form asp-action="ReviewTask" method="post">
+                        <input type="hidden" name="ApplicationId" value="@Model.Application?.Id" />
+                        <input type="hidden" name="TaskId" value="@task.Id" />
+                        <textarea name="Remarks" class="form-control mb-2" placeholder="Review remarks"></textarea>
+                        <button class="btn btn-success btn-sm" name="Accept" value="true" type="submit">Accept</button>
+                        <button class="btn btn-outline-danger btn-sm" name="Accept" value="false" type="submit">Reject</button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+}

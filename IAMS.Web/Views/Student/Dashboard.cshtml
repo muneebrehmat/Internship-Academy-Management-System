@@ -1,0 +1,31 @@
+@model IAMS.Web.Models.StudentDashboard
+@{
+    ViewData["Title"] = "Student Dashboard";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Student Dashboard</h1>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Total Applications</div><div class="stat-value">@Model.TotalApplications</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value">@Model.PendingApplications</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Approved</div><div class="stat-value">@Model.ApprovedApplications</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Rejected</div><div class="stat-value">@Model.RejectedApplications</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Assigned Tasks</div><div class="stat-value">@Model.TotalAssignedTasks</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Submitted Tasks</div><div class="stat-value">@Model.SubmittedTasks</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Accepted Tasks</div><div class="stat-value">@Model.AcceptedTasks</div></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><div class="stat-label">Remaining Tasks</div><div class="stat-value">@Model.RemainingTasks</div></div></div>
+</div>
+<div class="panel p-4">
+    <h2 class="h5">Internship Progress</h2>
+    <p class="mb-2">@Model.CurrentField @if (!string.IsNullOrEmpty(Model.CurrentInternshipStatus)) { <span class="badge @StatusBadges.Css(Model.CurrentInternshipStatus)">@Model.CurrentInternshipStatus</span> }</p>
+    <div class="progress mb-3" style="height: 22px;">
+        <div class="progress-bar" style="width: @Model.ProgressPercent%">@Model.ProgressPercent%</div>
+    </div>
+    <p class="mb-1"><strong>Current course:</strong> @(Model.CurrentCourse ?? "None")</p>
+    @if (!string.IsNullOrEmpty(Model.InternshipCode))
+    {
+        <p class="mb-0"><strong>Internship ID:</strong> @Model.InternshipCode
+            <a class="btn btn-sm btn-primary ms-2" asp-action="Certificate">Download letter</a>
+        </p>
+    }
+</div>

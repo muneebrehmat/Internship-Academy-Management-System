@@ -1,0 +1,56 @@
+@model IAMS.Web.Models.StudentCoursesPage
+@{
+    ViewData["Title"] = "Courses";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Courses</h1>
+@if (Model.ActiveEnrollment != null)
+{
+    <div class="alert alert-info d-flex justify-content-between align-items-center">
+        <span>Current course: <strong>@Model.ActiveEnrollment.CourseTitle</strong></span>
+        <form asp-action="Drop" method="post">
+            <button class="btn btn-outline-danger btn-sm" type="submit">Drop course</button>
+        </form>
+    </div>
+}
+<div class="row g-3 mb-4">
+    @foreach (var course in Model.Courses)
+    {
+        var enrolled = Model.Enrollments.Any(item => item.CourseId == course.Id && item.Status != "Dropped");
+        <div class="col-md-6">
+            <div class="panel p-4 h-100">
+                <h2 class="h5">@course.Title</h2>
+                <p>@course.Description</p>
+                <p class="text-muted">Teacher: @(course.TeacherName ?? "Not assigned")</p>
+                @if (enrolled)
+                {
+                    <a class="btn btn-primary" asp-action="Course" asp-route-id="@course.Id">Open course</a>
+                }
+                else if (Model.ActiveEnrollment == null)
+                {
+                    <form asp-action="Enroll" method="post">
+                        <input type="hidden" name="courseId" value="@course.Id" />
+                        <button class="btn btn-primary" type="submit">Enroll</button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+</div>
+<h2 class="h5">Enrollment history</h2>
+<div class="panel p-3">
+    <table class="table mb-0">
+        <thead><tr><th>Course</th><th>Status</th><th>Enrolled</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model.Enrollments)
+        {
+            <tr>
+                <td>@item.CourseTitle</td>
+                <td><span class="badge @StatusBadges.Css(item.Status)">@item.Status</span></td>
+                <td>@item.EnrolledAt.ToString("dd MMM yyyy")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

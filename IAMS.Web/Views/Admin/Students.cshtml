@@ -1,0 +1,31 @@
+@model List<IAMS.Web.Models.StudentRow>
+@{
+    ViewData["Title"] = "Students";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Students</h1>
+<div class="panel p-3">
+    <table class="table mb-0">
+        <thead><tr><th>Reg. No.</th><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.RegistrationNumber</td>
+                <td>@student.FullName</td>
+                <td>@student.Email</td>
+                <td>@student.PhoneNumber</td>
+                <td><span class="badge @StatusBadges.Css(student.IsActive ? "Active" : "Dropped")">@(student.IsActive ? "Active" : "Disabled")</span></td>
+                <td>
+                    <form asp-action="ToggleStudent" method="post">
+                        <input type="hidden" name="id" value="@student.StudentId" />
+                        <input type="hidden" name="isActive" value="@(student.IsActive ? "false" : "true")" />
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">@(student.IsActive ? "Disable" : "Enable")</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

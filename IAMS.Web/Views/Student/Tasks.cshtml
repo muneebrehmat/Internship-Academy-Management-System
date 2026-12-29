@@ -1,0 +1,47 @@
+@model List<IAMS.Web.Models.TaskRow>
+@{
+    ViewData["Title"] = "My Tasks";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">My Tasks</h1>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Tasks appear here after an admin approves your application and assigns three tasks.</div>
+}
+@foreach (var task in Model)
+{
+    <div class="panel p-4 mb-3">
+        <div class="d-flex justify-content-between">
+            <h2 class="h5">@task.Title</h2>
+            <span class="badge @StatusBadges.Css(task.Status)">@task.Status</span>
+        </div>
+        <p>@task.Description</p>
+        <p class="text-muted">Deadline: @task.Deadline.ToString("dd MMM yyyy, hh:mm tt")</p>
+        @if (task.LatestSubmission != null)
+        {
+            <div class="border rounded p-3 mb-3">
+                <strong>Your latest submission</strong>
+                <p class="mb-1">@task.LatestSubmission.Notes</p>
+                @if (!string.IsNullOrEmpty(task.LatestSubmission.ReviewRemarks))
+                {
+                    <p class="mb-0">Review: @task.LatestSubmission.ReviewRemarks</p>
+                }
+                @if (task.LatestSubmission.HasFile)
+                {
+                    <a asp-action="TaskFile" asp-route-id="@task.Id">Download file</a>
+                }
+            </div>
+        }
+        @if (task.Status == "Assigned" || task.Status == "Rejected")
+        {
+            <form asp-action="SubmitTask" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id" value="@task.Id" />
+                <label class="form-label">What did you complete?</label>
+                <textarea name="notes" class="form-control mb-2" required></textarea>
+                <input type="file" name="file" class="form-control mb-2" />
+                <button class="btn btn-primary" type="submit">Submit task</button>
+            </form>
+        }
+    </div>
+}

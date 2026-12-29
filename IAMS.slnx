@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="IAMS.Api/IAMS.Api.csproj" />
+  <Project Path="IAMS.Web/IAMS.Web.csproj" />
+</Solution>

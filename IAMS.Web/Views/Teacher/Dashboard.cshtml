@@ -1,0 +1,29 @@
+@model IAMS.Web.Models.TeacherDashboard
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Teacher Dashboard</h1>
+<div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="stat-card"><div class="stat-label">Courses</div><div class="stat-value">@Model.CourseCount</div></div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-label">Active Students</div><div class="stat-value">@Model.ActiveStudentCount</div></div></div>
+    <div class="col-md-4"><div class="stat-card"><div class="stat-label">Assignments</div><div class="stat-value">@Model.AssignmentCount</div></div></div>
+</div>
+<div class="panel p-3">
+    <table class="table mb-0">
+        <thead><tr><th>Course</th><th>Students</th><th>Lectures</th><th>Assignments</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var course in Model.Courses)
+        {
+            <tr>
+                <td>@course.Title</td>
+                <td>@course.ActiveStudents</td>
+                <td>@course.LectureCount</td>
+                <td>@course.AssignmentCount</td>
+                <td><a asp-action="Course" asp-route-id="@course.Id">Manage</a></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

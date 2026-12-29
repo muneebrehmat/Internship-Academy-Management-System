@@ -1,0 +1,27 @@
+@model List<IAMS.Web.Models.ResultRow>
+@{
+    ViewData["Title"] = "Results";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Published Results</h1>
+<div class="panel p-3">
+    <table class="table mb-0">
+        <thead><tr><th>Course</th><th>Marks</th><th>Grade</th><th>Remarks</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CourseTitle</td>
+                <td>@item.Marks</td>
+                <td>@item.Grade</td>
+                <td>@item.Remarks</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Count == 0)
+    {
+        <p class="p-3 mb-0">No published results yet.</p>
+    }
+</div>

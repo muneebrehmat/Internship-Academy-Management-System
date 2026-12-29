@@ -1,0 +1,27 @@
+@model List<IAMS.Web.Models.FieldRow>
+@{
+    ViewData["Title"] = "Internship Fields";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3 mb-4">Available Internship Fields</h1>
+<p>You can have only one active application. Choose one field.</p>
+<div class="row g-3">
+    @foreach (var field in Model)
+    {
+        <div class="col-md-6">
+            <div class="panel p-4 h-100">
+                <h2 class="h5">@field.Name</h2>
+                <p>@field.Description</p>
+                <form asp-action="Apply" method="post">
+                    <input type="hidden" name="internshipFieldId" value="@field.Id" />
+                    <button class="btn btn-primary" type="submit">Apply</button>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No internship fields are open right now.</div>
+}

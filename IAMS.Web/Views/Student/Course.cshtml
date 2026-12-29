@@ -1,0 +1,54 @@
+@model IAMS.Web.Models.StudentCoursePage
+@{
+    ViewData["Title"] = Model.Course?.Title ?? "Course";
+    Layout = "_DashboardLayout";
+}
+
+<h1 class="page-title h3">@Model.Course?.Title</h1>
+<p>@Model.Course?.Description</p>
+<p>Status: <span class="badge @StatusBadges.Css(Model.Enrollment?.Status)">@Model.Enrollment?.Status</span></p>
+
+<h2 class="h5 mt-4">Lectures</h2>
+@foreach (var lecture in Model.Lectures)
+{
+    <div class="panel p-3 mb-2">
+        <strong>@lecture.Title</strong>
+        <p class="mb-1">@lecture.Description</p>
+        @if (!string.IsNullOrEmpty(lecture.VideoUrl))
+        {
+            <a href="@lecture.VideoUrl" target="_blank">Open video</a>
+        }
+        @if (lecture.HasFile)
+        {
+            <a class="ms-2" asp-action="LectureFile" asp-route-id="@lecture.Id" asp-route-courseId="@Model.Course?.Id">Download file</a>
+        }
+    </div>
+}
+@if (Model.Lectures.Count == 0)
+{
+    <p>No lectures yet.</p>
+}
+
+<h2 class="h5 mt-4">Assignments</h2>
+@foreach (var assignment in Model.Assignments)
+{
+    <div class="panel p-3 mb-3">
+        <strong>@assignment.Title</strong>
+        <p>@assignment.Description</p>
+        <p class="text-muted">Deadline: @assignment.Deadline.ToString("dd MMM yyyy, hh:mm tt")</p>
+        @if (assignment.HasSubmitted)
+        {
+            <span class="badge text-bg-success">Submitted</span>
+        }
+        else if (Model.Enrollment?.Status == "Active")
+        {
+            <form asp-action="SubmitAssignment" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="id" value="@assignment.Id" />
+                <input type="hidden" name="courseId" value="@Model.Course?.Id" />
+                <textarea name="answerText" class="form-control mb-2" placeholder="Your answer" required></textarea>
+                <input type="file" name="file" class="form-control mb-2" />
+                <button class="btn btn-primary btn-sm" type="submit">Submit</button>
+            </form>
+        }
+    </div>
+}

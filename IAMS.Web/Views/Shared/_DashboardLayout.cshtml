@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - IAMS Academy</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var name = Context.Session.GetString("FullName");
+        var role = Context.Session.GetString("Role");
+    }
+    <div class="d-flex dashboard-shell">
+        <aside class="sidebar d-none d-lg-block">
+            <div class="brand">IAMS Academy</div>
+            <partial name="_SidebarNav" />
+        </aside>
+        <div class="flex-grow-1">
+            <div class="topbar d-flex justify-content-between align-items-center">
+                <div>
+                    <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav">Menu</button>
+                    <span class="ms-2 text-muted">@role</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <strong>@name</strong>
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Logout</button>
+                    </form>
+                </div>
+            </div>
+            <div class="page-content">
+                <partial name="_Alerts" />
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNav">
+        <div class="offcanvas-header" style="background:#10243e;color:#fff;">
+            <h5 class="offcanvas-title">IAMS Academy</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" style="background:#10243e;">
+            <partial name="_SidebarNav" />
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
